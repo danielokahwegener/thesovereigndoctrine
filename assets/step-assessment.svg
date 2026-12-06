@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#3a2a2e"/>
+      <stop offset="0.55" stop-color="#1e1719"/>
+      <stop offset="1" stop-color="#0d0b0c"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#9c5966" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#9c5966" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f1ed"/>
+      <stop offset="1" stop-color="#e9ded6"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a2a33"/><stop offset="1" stop-color="#2a1419"/>
+    </linearGradient>
+    <linearGradient id="photoA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6e5a5c"/><stop offset="1" stop-color="#2a2124"/>
+    </linearGradient>
+    <linearGradient id="photoB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9c7f73"/><stop offset="1" stop-color="#3d2f2b"/>
+    </linearGradient>
+    <linearGradient id="photoC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5d6670"/><stop offset="1" stop-color="#23262b"/>
+    </linearGradient>
+    <linearGradient id="pen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a2426"/><stop offset="0.5" stop-color="#4a4044"/><stop offset="1" stop-color="#1a1517"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-20%" width="160%" height="150%">
+      <feDropShadow dx="0" dy="26" stdDeviation="28" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+    <clipPath id="screen"><rect x="0" y="0" width="420" height="820" rx="44"/></clipPath>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <ellipse cx="800" cy="520" rx="640" ry="420" fill="url(#glow)"/>
+
+  <!-- phone with his dating record, left -->
+  <g transform="translate(160 280) rotate(-8)" filter="url(#shadow)">
+    <rect x="-14" y="-14" width="328" height="628" rx="48" fill="#0f0d0e"/>
+    <rect width="300" height="600" rx="36" fill="url(#paper)"/>
+    <text x="26" y="64" font-size="15" font-weight="700" letter-spacing="3" fill="#9c5966">LAST 6 MONTHS</text>
+    <g font-size="19" fill="#191719">
+      <text x="26" y="116">Matches</text><text x="274" y="116" text-anchor="end" font-weight="800">4</text>
+      <line x1="26" y1="138" x2="274" y2="138" stroke="#d9cbc2" stroke-width="2"/>
+      <text x="26" y="180">Conversations</text><text x="274" y="180" text-anchor="end" font-weight="800">2</text>
+      <line x1="26" y1="202" x2="274" y2="202" stroke="#d9cbc2" stroke-width="2"/>
+      <text x="26" y="244">Dates</text><text x="274" y="244" text-anchor="end" font-weight="800" fill="#c2566b">0</text>
+    </g>
+    <rect x="26" y="284" width="248" height="150" rx="14" fill="url(#photoC)"/>
+    <circle cx="150" cy="350" r="34" fill="#000" opacity="0.16"/>
+    <path d="M100 434 q50 -84 100 0 z" fill="#000" opacity="0.16"/>
+    <rect x="26" y="456" width="200" height="16" rx="8" fill="#cbbab1"/>
+    <rect x="26" y="486" width="150" height="16" rx="8" fill="#cbbab1"/>
+  </g>
+
+  <!-- the assessment sheet -->
+  <g transform="rotate(3 820 500)" filter="url(#shadow)">
+    <rect x="450" y="90" width="700" height="840" rx="18" fill="url(#paper)"/>
+    <rect x="450" y="90" width="700" height="16" rx="8" fill="#401b27"/>
+    <text x="503" y="180" font-size="22" font-weight="700" letter-spacing="5" fill="#9c5966">DAY 1 ASSESSMENT</text>
+    <text x="503" y="232" font-size="44" font-weight="800" fill="#191719">Where You Stand</text>
+    <line x1="503" y1="262" x2="1094" y2="262" stroke="#d9cbc2" stroke-width="2"/>
+    <g font-size="25" fill="#191719">
+      <g transform="translate(0 300)">
+        <g transform="translate(503 0)"><circle cx="0" cy="0" r="17" fill="#401b27"/><path d="M-9 0 l6 6 l11 -12" stroke="#f6f1ed" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="540" y="9">Appearance</text>
+        <rect x="800" y="-8" width="220" height="16" rx="8" fill="#e3d6ce"/><rect x="800" y="-8" width="132" height="16" rx="8" fill="#401b27"/>
+        <text x="1094" y="9" text-anchor="end" font-weight="700" fill="#401b27">6/10</text>
+      </g>
+      <g transform="translate(0 362)">
+        <g transform="translate(503 0)"><circle cx="0" cy="0" r="17" fill="#401b27"/><path d="M-9 0 l6 6 l11 -12" stroke="#f6f1ed" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="540" y="9">Taste</text>
+        <rect x="800" y="-8" width="220" height="16" rx="8" fill="#e3d6ce"/><rect x="800" y="-8" width="154" height="16" rx="8" fill="#401b27"/>
+        <text x="1094" y="9" text-anchor="end" font-weight="700" fill="#401b27">7/10</text>
+      </g>
+      <g transform="translate(0 424)">
+        <g transform="translate(503 0)"><circle cx="0" cy="0" r="17" fill="#401b27"/><path d="M-9 0 l6 6 l11 -12" stroke="#f6f1ed" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="540" y="9">Temperament</text>
+        <rect x="800" y="-8" width="220" height="16" rx="8" fill="#e3d6ce"/><rect x="800" y="-8" width="88" height="16" rx="8" fill="#401b27"/>
+        <text x="1094" y="9" text-anchor="end" font-weight="700" fill="#401b27">4/10</text>
+      </g>
+      <g transform="translate(0 486)">
+        <g transform="translate(503 0)"><circle cx="0" cy="0" r="17" fill="none" stroke="#9c5966" stroke-width="3"/><path d="M-7 -7 l14 14 M7 -7 l-14 14" stroke="#9c5966" stroke-width="4" stroke-linecap="round"/></g>
+        <text x="540" y="9">Rapport</text>
+        <rect x="800" y="-8" width="220" height="16" rx="8" fill="#e3d6ce"/><rect x="800" y="-8" width="66" height="16" rx="8" fill="#9c5966"/>
+        <text x="1094" y="9" text-anchor="end" font-weight="700" fill="#9c5966">3/10</text>
+      </g>
+      <g transform="translate(0 548)">
+        <g transform="translate(503 0)"><circle cx="0" cy="0" r="17" fill="#401b27"/><path d="M-9 0 l6 6 l11 -12" stroke="#f6f1ed" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="540" y="9">Allure</text>
+        <rect x="800" y="-8" width="220" height="16" rx="8" fill="#e3d6ce"/><rect x="800" y="-8" width="110" height="16" rx="8" fill="#401b27"/>
+        <text x="1094" y="9" text-anchor="end" font-weight="700" fill="#401b27">5/10</text>
+      </g>
+      <g transform="translate(0 610)">
+        <g transform="translate(503 0)"><circle cx="0" cy="0" r="17" fill="none" stroke="#9c5966" stroke-width="3"/><path d="M-7 -7 l14 14 M7 -7 l-14 14" stroke="#9c5966" stroke-width="4" stroke-linecap="round"/></g>
+        <text x="540" y="9">Courtship</text>
+        <rect x="800" y="-8" width="220" height="16" rx="8" fill="#e3d6ce"/><rect x="800" y="-8" width="44" height="16" rx="8" fill="#9c5966"/>
+        <text x="1094" y="9" text-anchor="end" font-weight="700" fill="#9c5966">2/10</text>
+      </g>
+      <g transform="translate(0 672)">
+        <g transform="translate(503 0)"><circle cx="0" cy="0" r="17" fill="#401b27"/><path d="M-9 0 l6 6 l11 -12" stroke="#f6f1ed" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="540" y="9">Traction</text>
+        <rect x="800" y="-8" width="220" height="16" rx="8" fill="#e3d6ce"/><rect x="800" y="-8" width="88" height="16" rx="8" fill="#401b27"/>
+        <text x="1094" y="9" text-anchor="end" font-weight="700" fill="#401b27">4/10</text>
+      </g>
+    </g>
+    <!-- marker circle around the biggest bottleneck -->
+    <ellipse cx="1062" cy="608" rx="52" ry="34" fill="none" stroke="#c2566b" stroke-width="5" transform="rotate(-6 1062 608)"/>
+    <line x1="503" y1="736" x2="1094" y2="736" stroke="#d9cbc2" stroke-width="2"/>
+    <text x="503" y="786" font-size="22" font-weight="700" letter-spacing="4" fill="#9c5966">YOUR TARGET</text>
+    <rect x="503" y="808" width="591" height="72" rx="14" fill="#401b27"/>
+    <text x="531" y="854" font-size="28" font-weight="800" fill="#f6f1ed">3 dates a month by day 90</text>
+  </g>
+
+  <!-- pen -->
+  <g transform="translate(1190 760) rotate(-38)" filter="url(#shadow)">
+    <rect x="0" y="-13" width="320" height="26" rx="13" fill="url(#pen)"/>
+    <path d="M0 -13 L-46 0 L0 13 z" fill="#b8a9a2"/>
+    <path d="M-46 0 l12 -3.5 v7 z" fill="#191719"/>
+    <rect x="236" y="-16" width="14" height="32" rx="4" fill="#9c5966"/>
+  </g>
+</svg>

@@ -144,6 +144,8 @@ img { max-width: 100%; display: block; }
 
 .section-cta {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
   margin-top: 40px;
 }
@@ -187,7 +189,7 @@ img { max-width: 100%; display: block; }
 .hero-subheadline {
   font-size: clamp(16px, 2vw, 20px);
   max-width: 620px;
-  margin-bottom: 48px;
+  margin-bottom: 20px;
   color: rgba(255, 255, 255, 0.82);
 }
 
@@ -964,6 +966,23 @@ img { max-width: 100%; display: block; }
 .pillar-icon svg { width: 100%; height: 100%; }
 
 .pillar-label { font-weight: 700; font-size: var(--step-0); }
+
+/* Seven variables (19 Nov 2026): wrap and centre so the last row of an odd count sits in the middle */
+.pillars .section-subtitle { text-align: center; max-width: 640px; margin: calc(-1 * var(--space-4)) auto var(--space-6); }
+.pillar-row--seven { display: flex; flex-wrap: wrap; justify-content: center; }
+.pillar-row--seven .pillar { flex: 0 0 calc(50% - var(--space-5)); }
+@media (min-width: 640px) {
+  .pillar-row--seven .pillar { flex: 0 0 calc(25% - var(--space-5)); }
+}
+.pillar-row .pillar.reveal:nth-child(5) { transition-delay: 0.4s; }
+.pillar-row .pillar.reveal:nth-child(6) { transition-delay: 0.5s; }
+.pillar-row .pillar.reveal:nth-child(7) { transition-delay: 0.6s; }
+
+/* Scorecard consent checkbox (19 Nov 2026) */
+.form-field.form-consent label.consent-label { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; line-height: 1.5; cursor: pointer; }
+.form-consent input[type="checkbox"] { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--color-primary); }
+.form-consent a { color: var(--color-primary); text-decoration: underline; }
+.form-consent input[type="checkbox"].touched:invalid + span { color: #b3261e; }
 
 /* =========================================================
    GUARANTEE
@@ -1756,3 +1775,37 @@ body.lightbox-open { overflow: hidden; }
 .legal ul { padding-left: 1.2em; margin: var(--space-2) 0 var(--space-3); }
 .legal li { margin-bottom: var(--space-2); }
 .legal a { color: var(--color-primary); text-decoration: underline; }
+
+/* =========================================================
+   COHORT SCARCITY + WAITLIST LINES (filled by js/cohort.js,
+   hidden until the real numbers are known)
+   ========================================================= */
+.cohort-line {
+  margin: 14px 0 0;
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+.cohort-waitlist {
+  margin: 4px 0 0;
+  font-size: var(--step--1);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+.cohort-line-hero { margin-top: 0; color: rgba(255, 255, 255, 0.92); }
+.cohort-waitlist-hero { margin-top: 4px; color: rgba(255, 255, 255, 0.7); }
+.hero-subheadline ~ .video-wrapper { margin-top: 32px; }
+
+/* On the dark sections */
+.results .cohort-line,
+.final-cta .cohort-line,
+.final-cta .final-cta-scarcity { color: rgba(255, 255, 255, 0.8); }
+.final-cta .final-cta-scarcity { margin-top: var(--space-5); font-weight: 600; letter-spacing: 0.02em; }
+.final-cta .cohort-waitlist { color: rgba(255, 255, 255, 0.6); }
+
+/* Waitlist opt-in (thank-you and booking pages) */
+.waitlist-box { max-width: 420px; margin: 0 auto; text-align: left; }
+.waitlist-box .btn { width: 100%; }
+.waitlist-done { margin-top: var(--space-4); text-align: center; font-weight: 600; }

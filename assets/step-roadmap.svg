@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#3a2a2e"/>
+      <stop offset="0.55" stop-color="#1e1719"/>
+      <stop offset="1" stop-color="#0d0b0c"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#9c5966" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#9c5966" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f1ed"/>
+      <stop offset="1" stop-color="#e9ded6"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a2a33"/><stop offset="1" stop-color="#2a1419"/>
+    </linearGradient>
+    <linearGradient id="photoA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6e5a5c"/><stop offset="1" stop-color="#2a2124"/>
+    </linearGradient>
+    <linearGradient id="photoB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9c7f73"/><stop offset="1" stop-color="#3d2f2b"/>
+    </linearGradient>
+    <linearGradient id="photoC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5d6670"/><stop offset="1" stop-color="#23262b"/>
+    </linearGradient>
+    <linearGradient id="pen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a2426"/><stop offset="0.5" stop-color="#4a4044"/><stop offset="1" stop-color="#1a1517"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-20%" width="160%" height="150%">
+      <feDropShadow dx="0" dy="26" stdDeviation="28" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+    <clipPath id="screen"><rect x="0" y="0" width="420" height="820" rx="44"/></clipPath>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <ellipse cx="800" cy="520" rx="640" ry="420" fill="url(#glow)"/>
+
+  <!-- roadmap sheet on a board -->
+  <g transform="rotate(-3 800 500)" filter="url(#shadow)">
+    <rect x="380" y="80" width="840" height="860" rx="26" fill="url(#board)"/>
+    <rect x="410" y="110" width="780" height="800" rx="14" fill="url(#paper)"/>
+    <text x="470" y="178" font-size="22" font-weight="700" letter-spacing="5" fill="#9c5966">YOUR ROADMAP</text>
+    <text x="1130" y="178" text-anchor="end" font-size="19" font-weight="700" fill="#8f817b">ONE STEP AT A TIME</text>
+    <line x1="470" y1="204" x2="1130" y2="204" stroke="#d9cbc2" stroke-width="2"/>
+    <!-- the route -->
+    <path d="M560 860 L560 760 C560 680 760 680 760 590 C760 500 560 510 560 420 C560 330 800 350 800 260"
+          fill="none" stroke="#cbbab1" stroke-width="10" stroke-dasharray="2 22" stroke-linecap="round"/>
+    <path d="M560 860 L560 760 C560 680 760 680 760 590 C760 500 560 510 560 420" fill="none" stroke="#401b27" stroke-width="10" stroke-linecap="round"/>
+    <g transform="translate(560 760)">
+      <circle r="34" fill="#401b27"/>
+      <text y="11" text-anchor="middle" font-size="30" font-weight="800" fill="#f6f1ed">1</text>
+      <text x="54" y="-2" font-size="27" font-weight="800" fill="#191719">More matches</text>
+      <text x="54" y="28" font-size="19" fill="#8f817b">Unlocked</text>
+    </g>
+    <g transform="translate(760 590)">
+      <circle r="34" fill="#401b27"/>
+      <text y="11" text-anchor="middle" font-size="30" font-weight="800" fill="#f6f1ed">2</text>
+      <text x="54" y="-2" font-size="27" font-weight="800" fill="#191719">Real conversations</text>
+      <text x="54" y="28" font-size="19" fill="#8f817b">Unlocked</text>
+    </g>
+    <g transform="translate(560 420)">
+      <circle r="34" fill="#401b27"/>
+      <text y="11" text-anchor="middle" font-size="30" font-weight="800" fill="#f6f1ed">3</text>
+      <text x="54" y="-2" font-size="27" font-weight="800" fill="#191719">Dates set</text>
+      <text x="54" y="28" font-size="19" fill="#8f817b">Now</text>
+    </g>
+    <g transform="translate(800 260)">
+      <circle r="34" fill="#401b27"/>
+      <text y="11" text-anchor="middle" font-size="30" font-weight="800" fill="#f6f1ed">4</text>
+      <text x="54" y="-2" font-size="27" font-weight="800" fill="#191719">Second dates</text>
+      <text x="54" y="28" font-size="19" fill="#8f817b">Next</text>
+    </g>
+    <!-- finish flag -->
+    <g transform="translate(1080 330)">
+      <rect x="0" y="-60" width="6" height="96" rx="3" fill="#191719"/>
+      <path d="M6 -60 h70 l-16 22 l16 22 h-70 z" fill="#c2566b"/>
+    </g>
+    <!-- you are here -->
+    <g transform="translate(560 420)">
+      <circle cx="0" cy="0" r="44" fill="none" stroke="#c2566b" stroke-width="5"/>
+      <text x="-20" y="-58" text-anchor="middle" font-size="20" font-weight="700" fill="#c2566b">You are here</text>
+    </g>
+  </g>
+
+  <!-- sticky note -->
+  <g transform="translate(1180 620) rotate(8)" filter="url(#shadow)">
+    <rect width="230" height="210" rx="10" fill="#f6f1ed"/>
+    <rect width="230" height="34" rx="10" fill="#9c5966"/>
+    <rect y="20" width="230" height="14" fill="#9c5966"/>
+    <text x="22" y="90" font-size="22" font-weight="800" fill="#191719">Unlocked:</text>
+    <text x="22" y="126" font-size="20" fill="#4a3d3f">3x the matches,</text>
+    <text x="22" y="156" font-size="20" fill="#4a3d3f">replies every day</text>
+  </g>
+</svg>

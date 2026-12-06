@@ -4,3 +4,10 @@ wrangler.jsonc
 .git
 node_modules
 .DS_Store
+*.md
+*.txt
+_backups
+scorecard.html
+assets/vsl.mp4
+.wrangler
+assets/Results

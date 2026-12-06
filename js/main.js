@@ -55,13 +55,48 @@
     btn.setAttribute("aria-label", isPaused ? "Play video" : "Pause video");
   }
 
+  // Set once the visitor pauses on purpose, so the retries below never
+  // restart a video he stopped himself.
+  let userPaused = false;
+
   btn.addEventListener("click", () => {
     if (video.paused) {
-      video.play();
+      userPaused = false;
+      video.play().catch(() => {});
     } else {
+      userPaused = true;
       video.pause();
     }
   });
+
+  // Autoplay sometimes fails or starts late (slow connection, the browser
+  // holding it back until the page settles). Keep nudging it until it runs.
+  function tryAutoplay(fromGesture) {
+    if (userPaused || !video.paused) return;
+    // Without a tap, browsers only autoplay muted video. After a tap,
+    // leave the sound setting alone (he may have just pressed unmute).
+    if (fromGesture !== true) video.muted = true;
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+  ["loadedmetadata", "loadeddata", "canplay"].forEach((ev) =>
+    video.addEventListener(ev, () => tryAutoplay(false))
+  );
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) tryAutoplay(false);
+  });
+  // Low power mode and data saver block autoplay outright. The first
+  // touch, click or scroll anywhere on the page counts as permission.
+  const kick = () => {
+    tryAutoplay(true);
+    ["touchstart", "click", "scroll", "keydown"].forEach((ev) =>
+      window.removeEventListener(ev, kick)
+    );
+  };
+  ["touchstart", "click", "scroll", "keydown"].forEach((ev) =>
+    window.addEventListener(ev, kick, { passive: true })
+  );
+  tryAutoplay(false);
 
   video.addEventListener("play", syncState);
   video.addEventListener("pause", syncState);
@@ -479,6 +514,9 @@ document.querySelectorAll("[data-cta-location]").forEach((el) => {
   const phoneField = document.getElementById("q7");
   if (!wrapper || !btn || !menu) return;
 
+  // The picker's default (+1) is shown with the US flag.
+  btn.dataset.countryName = btn.dataset.countryName || "United States";
+
   // Not exhaustive, but covers the countries applicants are most
   // likely to select from. Add more entries the same shape to extend.
   const COUNTRIES = [
@@ -556,6 +594,7 @@ document.querySelectorAll("[data-cta-location]").forEach((el) => {
         flagEl.textContent = country.flag;
         codeEl.textContent = country.dial;
         btn.dataset.dialCode = country.dial;
+        btn.dataset.countryName = country.name;
         closeMenu();
         phoneField?.focus();
       });
@@ -668,7 +707,7 @@ document.querySelectorAll("[data-cta-location]").forEach((el) => {
     // any two steps is visible in whatever tool consumes dataLayer.
     track("form_step_view", {
       step: index + 1,
-      step_name: dataSteps[index].querySelector(".form-step-title")?.textContent || "",
+      step_name: dataSteps[index].dataset.stepName || "",
       total_steps: totalSteps,
     });
   }
@@ -798,7 +837,7 @@ document.querySelectorAll("[data-cta-location]").forEach((el) => {
     Taste: "Style is usually the fastest pillar to fix, and right now it is working against everything else you are doing.",
     Temperament: "This pillar sits underneath all the others. A man can look the part and still undercut himself here.",
     Rapport: "You are likely getting considered. The gap is turning that into real connection.",
-    Attraction: "Women are not responding with the interest you want yet, and that is a skill you can build, not a fixed trait.",
+    Allure: "Women are not responding with the interest you want yet, and that is a skill you can build, not a fixed trait.",
     Courtship: "You are getting attention. The gap is turning it into dates that actually go somewhere.",
     Traction: "You probably already know what to fix. The missing piece is a structure that holds you to it.",
   };
@@ -823,7 +862,7 @@ document.querySelectorAll("[data-cta-location]").forEach((el) => {
       low: "Conversations are not yet building the connection that makes a woman want more.",
       high: "You connect well. The skill now is steering that connection somewhere.",
     },
-    Attraction: {
+    Allure: {
       low: "Interest is not landing as attraction yet. This is a learnable skill, not a trait.",
       high: "Women respond to you. The gain is being intentional about it.",
     },
@@ -841,17 +880,17 @@ document.querySelectorAll("[data-cta-location]").forEach((el) => {
   // "Chosen" is whether she picks you once she knows you. Traction sits
   // outside both because it is about follow through, not about her.
   const CONSIDERED = ["Appearance", "Taste", "Temperament"];
-  const CHOSEN = ["Rapport", "Attraction", "Courtship"];
+  const CHOSEN = ["Rapport", "Allure", "Courtship"];
 
   // Pillars ranked by how quickly a change usually shows up, used only to
   // pick the fastest win among the pillars that actually have room to grow.
-  const WIN_ORDER = ["Taste", "Appearance", "Traction", "Courtship", "Rapport", "Attraction", "Temperament"];
+  const WIN_ORDER = ["Taste", "Appearance", "Traction", "Courtship", "Rapport", "Allure", "Temperament"];
   const WIN_ACTION = {
     Appearance: "Book a proper haircut and pick one training session this week that you will not skip.",
     Taste: "Choose one outfit that fits you properly and wear it the next time you go out. Fit matters more than brand.",
     Temperament: "Start one short conversation with a stranger each day. The goal is to get used to the nerves, not to impress anyone.",
     Rapport: "In your next conversation, ask one follow up question about something she said before moving to a new topic.",
-    Attraction: "Show clear interest once this week with one calm, direct sentence, and treat how it lands as information, not a verdict.",
+    Allure: "Show clear interest once this week with one calm, direct sentence, and treat how it lands as information, not a verdict.",
     Courtship: "Plan your next date yourself, venue and time, and suggest the next one before the date ends.",
     Traction: "Write down one dating goal for the next 7 days and tell one person you trust so someone checks in.",
   };
@@ -862,7 +901,7 @@ document.querySelectorAll("[data-cta-location]").forEach((el) => {
     Taste: "Ask what they wore on their last date and how they chose it.",
     Temperament: "Ask about the last time nerves cost them a moment with a woman they liked.",
     Rapport: "Ask them to walk through their last real conversation with a woman and where it stalled.",
-    Attraction: "Ask how the last woman they were interested in reacted when they showed it.",
+    Allure: "Ask how the last woman they were interested in reacted when they showed it.",
     Courtship: "Ask what happened after their last good first date.",
     Traction: "Ask what the last plan they quit looked like and the week it fell apart.",
   };
@@ -1057,7 +1096,7 @@ document.querySelectorAll("[data-cta-location]").forEach((el) => {
     chosenBars.textContent = "";
     chosenBars.append(
       barRow("Considered", ins.considered.pct, `${ins.considered.pct}%`, "Appearance, Taste, Temperament"),
-      barRow("Chosen", ins.chosen.pct, `${ins.chosen.pct}%`, "Rapport, Attraction, Courtship")
+      barRow("Chosen", ins.chosen.pct, `${ins.chosen.pct}%`, "Rapport, Allure, Courtship")
     );
     byId("scorecardChosenText").textContent = ins.chosenText;
 
@@ -1103,10 +1142,17 @@ document.querySelectorAll("[data-cta-location]").forEach((el) => {
     const ctaBtn = byId("scorecardCtaBtn");
     const ctaNote = byId("scorecardCtaNote");
 
-    if (ctx.isQualified) {
+    const cohortFull = !!(window.cohortState && window.cohortState.full);
+    if (ctx.isQualified && cohortFull) {
+      // Qualified, but every spot is taken: same waitlist opt-in as the
+      // booking page shows (booking.html swaps Calendly for it).
+      note.textContent = "All spots in this cohort are taken. Join the waitlist and I'll reach out personally when one opens.";
+      ctaBtn.textContent = "Join the Waitlist";
+      ctaNote.textContent = "";
+    } else if (ctx.isQualified) {
       note.textContent = "This score is a starting point, not a diagnosis. On the call we go through your results and build a 90 day plan around your biggest bottleneck.";
-      ctaBtn.textContent = "Book My Free Call";
-      ctaNote.textContent = "Free, no obligation 45 minute call.";
+      ctaBtn.textContent = "Book My Call";
+      ctaNote.textContent = "A 45 minute call.";
     } else {
       note.textContent = "This score is a starting point, not a diagnosis. Based on your answers, a strategy call is not the right next step for you right now.";
       ctaBtn.textContent = "Continue";
@@ -1127,7 +1173,8 @@ document.querySelectorAll("[data-cta-location]").forEach((el) => {
         });
         window.location.href = `${bookingUrl}?${params.toString()}`;
       } else {
-        window.location.href = `${thankYouUrl}?${new URLSearchParams({ name: ctx.name }).toString()}`;
+        // Name and email travel in sessionStorage (see sdLead), not the URL.
+        window.location.href = thankYouUrl;
       }
     };
 
@@ -1140,6 +1187,16 @@ document.querySelectorAll("[data-cta-location]").forEach((el) => {
 
     if (formAnchor) formAnchor.scrollIntoView({ block: "start", behavior: "smooth" });
   }
+
+  // First answer anywhere in the scorecard = the visitor started it.
+  let scorecardStarted = false;
+  const markStarted = () => {
+    if (scorecardStarted) return;
+    scorecardStarted = true;
+    track("scorecard_start", {});
+  };
+  form.addEventListener("change", markStarted);
+  form.addEventListener("input", markStarted);
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1177,6 +1234,20 @@ document.querySelectorAll("[data-cta-location]").forEach((el) => {
     const result = computeScorecard();
     const { pillarScores, overall, bottleneck } = result;
     const ins = computeInsights(result);
+
+    // For the waitlist opt-in on the next page. sessionStorage keeps the
+    // email out of the address bar.
+    if (window.sdLead) {
+      window.sdLead.save({
+        name,
+        email,
+        phone,
+        country: document.getElementById("phoneCountryBtn")?.dataset.countryName || "",
+        qualified: isQualified,
+        score: String(overall),
+        bottleneck,
+      });
+    }
     const brief = buildBrief({ age: ageAnswer, industry: industryAnswer, words }, result, ins);
 
     // Log the lead (contact info, scorecard result, every answer, the lead
@@ -1225,6 +1296,9 @@ document.querySelectorAll("[data-cta-location]").forEach((el) => {
       });
       Object.entries(pillarScores).forEach(([pillar, score]) => {
         sheetData.set(pillar.toLowerCase(), String(score));
+        // Allure was called Attraction until 27 Nov 2026. Keep sending the old
+        // field name too, so the Sheet keeps working before Apps Script v11.
+        if (pillar === "Allure") sheetData.set("attraction", String(score));
       });
 
       if (navigator.sendBeacon) {
@@ -1238,6 +1312,9 @@ document.querySelectorAll("[data-cta-location]").forEach((el) => {
 
     // Distinguishes a full completion from a step by step drop off, and
     // separately whether it converted to a booked call.
+    // Hand the contact details to the Meta Pixel for advanced matching
+    // (hashed by the pixel) before the Lead event fires.
+    if (typeof window.metaSetUser === "function") window.metaSetUser({ em: email, ph: phone, fn: name });
     track("form_submitted", { qualified: isQualified });
 
     showScorecardResults(result, { name, email, phone, isQualified }, ins);
